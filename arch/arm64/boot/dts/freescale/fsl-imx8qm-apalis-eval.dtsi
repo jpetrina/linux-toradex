@@ -9,31 +9,8 @@
 		rtc1 = &rtc;
 	};
 
-	/* Apalis WAKE1_MICO */
-	gpio-keys {
-		compatible = "gpio-keys";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio_keys>;
-
-		wakeup {
-			label = "Wake-Up";
-			gpios = <&gpio2 20 GPIO_ACTIVE_LOW>;
-			linux,code = <KEY_WAKEUP>;
-			debounce-interval = <10>;
-			wakeup-source;
-		};
-	};
-
 	reg_usb_host_vbus: regulator-usb-host-vbus {
-		compatible = "regulator-fixed";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_usbh_en>;
-		regulator-name = "VCC_USBH(2A|2C|2D|3|4)";
-		regulator-min-microvolt = <5000000>;
-		regulator-max-microvolt = <5000000>;
-		enable-active-high;
-		/* Apalis USBH_EN */
-		gpio = <&gpio4 4 GPIO_ACTIVE_HIGH>;
+		regulator-name = "VCC USBH2(ABCD) / USBH(3|4)";
 	};
 };
 
@@ -478,3 +455,8 @@
 &vpu_encoder {
 	status = "okay";
 };
+
+&wakeup_key {
+		status = "okay";
+};
+
