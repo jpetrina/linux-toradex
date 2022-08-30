@@ -3139,7 +3139,7 @@ static const struct panel_desc logictechno_lt161010_2nh = {
 };
 
 static const struct display_timing logictechno_lt170410_2whc_timing = {
-	.pixelclock = { 68000000, 68400000, 68900000, },
+	.pixelclock = { 68900000, 71100000, 73400000 },
 	.hactive = { 1280, 1280, 1280 },
 	.hfront_porch = { 23, 60, 71 },
 	.hback_porch = { 23, 60, 71 },
