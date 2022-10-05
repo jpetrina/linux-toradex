@@ -575,7 +575,7 @@ static int panel_dpi_probe(struct device *dev,
 	struct panel_desc *desc;
 	unsigned int bus_flags;
 	struct videomode vm;
-	const char *mapping;
+	const char *mapping = "";
 	int ret;
 
 	np = dev->of_node;
