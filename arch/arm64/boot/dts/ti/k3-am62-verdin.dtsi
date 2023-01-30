@@ -42,6 +42,11 @@
 		usb1 = &usb1;
 	};
 
+	extcon_usb0: extcon-usb0 {
+		compatible = "linux,extcon-usb-gpio";
+		id-gpios = <&main_gpio1 19 GPIO_ACTIVE_HIGH>;
+	};
+
 	verdin_gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
@@ -1388,10 +1393,10 @@
 	status = "disabled";
 };
 
-/* TODO: role swich using ID pin */
 &usb0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_usb0>, <&pinctrl_usb0_id>;
+	extcon = <&extcon_usb0>;
 	status = "disabled";
 };
 
