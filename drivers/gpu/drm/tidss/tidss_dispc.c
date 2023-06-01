@@ -1455,6 +1455,25 @@ int dispc_vp_set_clk_rate(struct dispc_device *dispc, u32 vp_idx,
 
 	new_rate = clk_get_rate(dispc->vp_clk[vp_idx]);
 
+	/*
+	 * XXX: There seems to be a bug somewhere, causing the clock to be 0
+	 * in some cases (when changing the video mode). Retrying the
+	 * clk_set_rate "fixes" it.
+	 */
+	if (new_rate == 0) {
+		dev_warn(dispc->dev, "vp%d: applying clk_set_rate workaround\n",
+			 vp_idx);
+
+		r = clk_set_rate(dispc->vp_clk[vp_idx], rate);
+		if (r) {
+			dev_err(dispc->dev, "vp%d: failed to set clk rate to %lu\n",
+				vp_idx, rate);
+			return r;
+		}
+
+		new_rate = clk_get_rate(dispc->vp_clk[vp_idx]);
+	}
+
 	if (dispc_pclk_diff(rate, new_rate) > 5)
 		dev_warn(dispc->dev,
 			 "vp%d: Clock rate %lu differs over 5%% from requested %lu\n",
