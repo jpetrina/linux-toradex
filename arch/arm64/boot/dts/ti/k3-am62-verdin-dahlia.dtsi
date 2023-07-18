@@ -16,13 +16,12 @@
 		regulator-name = "On-carrier +V1.8_SW";
 	};
 
-	sound_card: sound-card {
+	sound {
 		compatible = "simple-audio-card";
-		simple-audio-card,bitclock-master = <&dailink_master>;
+		simple-audio-card,bitclock-master = <&codec_dai>;
 		simple-audio-card,format = "i2s";
-		simple-audio-card,frame-master = <&dailink_master>;
+		simple-audio-card,frame-master = <&codec_dai>;
 		simple-audio-card,name = "verdin-wm8904";
-
 		simple-audio-card,routing =
 			"Headphone Jack", "HPOUTL",
 			"Headphone Jack", "HPOUTR",
@@ -35,8 +34,8 @@
 			"Headphone", "Headphone Jack",
 			"Line", "Line In Jack";
 
-		dailink_master: simple-audio-card,codec {
-			clocks = <&k3_clks 157 10>;
+		codec_dai: simple-audio-card,codec {
+			clocks = <&audio_refclk1>;
 			sound-dai = <&wm8904_1a>;
 		};
 
@@ -90,18 +89,14 @@
 		reg = <0x1a>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_i2s1_mclk>;
-		/* POSTDIV4_16FF_MAIN_2_HSDIVOUT8_CLK -> AUDIO_EXT_REFCLK1 */
-		assigned-clocks = <&k3_clks 157 10>;
-		assigned-clock-parents = <&k3_clks 157 18>;
-		assigned-clock-rates = <25000000>; /* for 48KHz +/- 1.7% */
-		clocks = <&k3_clks 157 10>;
+		#sound-dai-cells = <0>;
+		clocks = <&audio_refclk1>;
 		clock-names = "mclk";
 		AVDD-supply = <&reg_1v8_sw>;
 		CPVDD-supply = <&reg_1v8_sw>;
 		DBVDD-supply = <&reg_1v8_sw>;
 		DCVDD-supply = <&reg_1v8_sw>;
 		MICVDD-supply = <&reg_1v8_sw>;
-		#sound-dai-cells = <0>;
 	};
 
 	/* Current measurement into module VCC */
