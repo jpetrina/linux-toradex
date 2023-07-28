@@ -504,14 +504,16 @@ static int k3_j72xx_bandgap_probe(struct platform_device *pdev)
 	if (IS_ERR(bgp->cfg2_base))
 		return PTR_ERR(bgp->cfg2_base);
 
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 2);
-	bgp->fuse_base = devm_ioremap_resource(dev, res);
-	if (IS_ERR(bgp->fuse_base))
-		return PTR_ERR(bgp->fuse_base);
-
 	driver_data = of_device_get_match_data(dev);
 	if (driver_data)
 		workaround_needed = driver_data->has_errata_i2128;
+
+	if (workaround_needed) {
+		res = platform_get_resource(pdev, IORESOURCE_MEM, 2);
+		bgp->fuse_base = devm_ioremap_resource(dev, res);
+		if (IS_ERR(bgp->fuse_base))
+			return PTR_ERR(bgp->fuse_base);
+	}
 
 	pm_runtime_enable(dev);
 	ret = pm_runtime_get_sync(dev);
