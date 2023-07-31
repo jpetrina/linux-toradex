@@ -9,11 +9,11 @@
  */
 
 / {
-	sound_card: sound-card {
+	sound {
 		compatible = "simple-audio-card";
-		simple-audio-card,bitclock-master = <&dailink_master>;
+		simple-audio-card,bitclock-master = <&codec_dai>;
 		simple-audio-card,format = "i2s";
-		simple-audio-card,frame-master = <&dailink_master>;
+		simple-audio-card,frame-master = <&codec_dai>;
 		simple-audio-card,name = "verdin-nau8822";
 		simple-audio-card,routing =
 			"Headphones", "LHP",
@@ -33,8 +33,8 @@
 			"Microphone", "Mic In",
 			"Line", "Line In";
 
-		dailink_master: simple-audio-card,codec {
-			clocks = <&k3_clks 157 10>;
+		codec_dai: simple-audio-card,codec {
+			clocks = <&audio_refclk1>;
 			sound-dai = <&nau8822_1a>;
 		};
 
@@ -104,15 +104,10 @@
 	/* Audio Codec */
 	nau8822_1a: audio-codec@1a {
 		compatible = "nuvoton,nau8822";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2s1_mclk>; /* Configure AUDIO_EXT_REFCLK1 pin as output */
 		reg = <0x1a>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_i2s1_mclk>;
 		#sound-dai-cells = <0>;
-
-		/* POSTDIV4_16FF_MAIN_2_HSDIVOUT8_CLK -> AUDIO_EXT_REFCLK1 */
-		assigned-clocks = <&k3_clks 157 10>;
-		assigned-clock-parents = <&k3_clks 157 18>;
-		assigned-clock-rates = <25000000>; /* for 48KHz +/- 1.7% */
 	};
 
 	/* IO Expander */
