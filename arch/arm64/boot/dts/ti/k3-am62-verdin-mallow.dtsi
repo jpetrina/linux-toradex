@@ -93,7 +93,7 @@
 
 	/* Temperature sensor */
 	sensor@4f {
-		compatible = "ti,tmp75c";
+		compatible = "ti,tmp1075";
 		reg = <0x4f>;
 	};
 
