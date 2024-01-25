@@ -120,8 +120,10 @@ dtb-$(CONFIG_ARCH_MXC) += imx8qm-mek.dtb imx8qm-mek-ov5640.dtb \
 			  imx8qp-lpddr4-val.dtb imx8dm-lpddr4-val.dtb imx8qm-pcieax2pciebx1.dtb \
 			  imx8qm-mek-esai.dtb imx8qm-mek-vop.dtb \
 			  imx8qm-apalis-eval.dtb \
+			  imx8qm-apalis-eval-v1.2.dtb \
 			  imx8qm-apalis-ixora-v1.1.dtb \
 			  imx8qm-apalis-v1.1-eval.dtb \
+			  imx8qm-apalis-v1.1-eval-v1.2.dtb \
 			  imx8qm-apalis-v1.1-ixora-v1.1.dtb \
 			  imx8qm-apalis-v1.1-ixora-v1.2.dtb \
 			  imx8qp-apalis-v1.1-eval.dtb \
