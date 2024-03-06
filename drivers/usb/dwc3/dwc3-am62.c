@@ -205,7 +205,7 @@ static int dwc3_ti_probe(struct platform_device *pdev)
 	struct device_node *node = pdev->dev.of_node;
 	struct dwc3_data *data;
 	void __iomem *phy;
-	int i, ret;
+	int ret;
 	u32 reg;
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
