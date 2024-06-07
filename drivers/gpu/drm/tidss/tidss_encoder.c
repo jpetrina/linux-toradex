@@ -5,6 +5,7 @@
  */
 
 #include <linux/export.h>
+#include <linux/media-bus-format.h>
 
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
@@ -36,7 +37,7 @@ static int tidss_encoder_atomic_check(struct drm_encoder *encoder,
 	if (bridge)
 		br_state = drm_atomic_get_new_bridge_state(crtc_state->state,
 							   bridge);
-	if (br_state) {
+	if (br_state && br_state->input_bus_cfg.format != MEDIA_BUS_FMT_FIXED) {
 		tcrtc_state->bus_format = br_state->input_bus_cfg.format;
 	} else if (di->bus_formats && di->num_bus_formats > 0) {
 		tcrtc_state->bus_format = di->bus_formats[0];
