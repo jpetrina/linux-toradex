@@ -773,7 +773,7 @@ static void tc358768_bridge_pre_enable(struct drm_bridge *bridge)
 	 *    HFP period has to be long enough for entering and exiting LP mode.
 	 *    But it is not clear how to calculate this.
 	 * 3. VSDly (video start delay) has to be long enough to ensure that the
-	 *    DSI TX does not start transmitting util we have started receiving
+	 *    DSI TX does not start transmitting until we have started receiving
 	 *    pixel data from the DPI input. It is not clear how to calculate
 	 *    this either.
 	 */
@@ -807,7 +807,8 @@ static void tc358768_bridge_pre_enable(struct drm_bridge *bridge)
 		/* HBP is included in HSW in event mode */
 		dsi_hbp = 0;
 		dsi_hsw = tc358768_dpi_to_dsi_bytes(priv,
-			vm.hsync_len + vm.hback_porch);
+						    vm.hsync_len +
+						    vm.hback_porch);
 
 		/*
 		 * The pixel packet includes the actual pixel data, and:
@@ -857,7 +858,8 @@ static void tc358768_bridge_pre_enable(struct drm_bridge *bridge)
 			tc358768_dsi_bytes_to_ns(priv, dsi_hbp),
 			tc358768_dsi_bytes_to_ns(priv, dsi_hact),
 			tc358768_dsi_bytes_to_ns(priv, dsi_hfp),
-			tc358768_dsi_bytes_to_ns(priv, dsi_hss + dsi_hsw + dsi_hbp + dsi_hact + dsi_hfp));
+			tc358768_dsi_bytes_to_ns(priv, dsi_hss + dsi_hsw +
+						 dsi_hbp + dsi_hact + dsi_hfp));
 	}
 
 	/* VSDly calculation */
