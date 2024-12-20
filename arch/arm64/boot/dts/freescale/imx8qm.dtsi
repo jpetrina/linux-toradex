@@ -168,7 +168,7 @@
 		};
 	};
 
-	a53_opp_table: a53-opp-table {
+	a53_opp_table: opp-table-0 {
 		compatible = "operating-points-v2";
 		opp-shared;
 
@@ -198,7 +198,7 @@
 		};
 	};
 
-	a72_opp_table: a72-opp-table {
+	a72_opp_table: opp-table-1 {
 		compatible = "operating-points-v2";
 		opp-shared;
 
