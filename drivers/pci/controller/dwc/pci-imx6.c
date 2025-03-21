@@ -2687,7 +2687,13 @@ static int imx6_pcie_probe(struct platform_device *pdev)
 				dev_info(dev, "To do the compliance tests.\n");
 				ret = 0;
 			} else {
-				goto err_ret_reg;
+				/*
+				 * Do not go to err_ret_reg. regulator_disable()
+				 * has already being called inside
+				 * dw_pcie_wait_for_link(), which will cause a
+				 * unbalanced disable if go to err_ret_reg
+				 */
+				goto err_ret;
 			}
 		}
 
