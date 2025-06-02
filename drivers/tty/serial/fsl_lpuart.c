@@ -1536,9 +1536,15 @@ static void lpuart32_setup_rs485(struct lpuart_port *sport)
 	/* Make sure transmitter is disabled */
 	ctrl = lpuart32_read(&sport->port, UARTCTRL);
 	ctrl_saved = ctrl;
+	if (ctrl & UARTCTRL_TE) {
+		/* wait for the transmit engine to complete */
+		lpuart32_wait_bit_set(&sport->port, UARTSTAT, UARTSTAT_TC);
+	}
 	ctrl &= ~(UARTCTRL_TIE | UARTCTRL_TCIE | UARTCTRL_TE |
 			UARTCTRL_RIE | UARTCTRL_RE);
 	lpuart32_write(&sport->port, ctrl, UARTCTRL);
+	while (lpuart32_read(&sport->port, UARTCTRL) & UARTCTRL_TE)
+		cpu_relax();
 
 	if (rs485->flags & SER_RS485_ENABLED) {
 		/* Enable auto RS-485 RTS mode */
