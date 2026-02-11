@@ -1435,6 +1435,8 @@ static const struct dw_xpcs_compat nxp_mx95_xpcs_compat[DW_XPCS_INTERFACE_MAX] =
 		.num_interfaces = ARRAY_SIZE(xpcs_2500basex_interfaces),
 		.an_mode = DW_2500BASEX,
 		.pma_config = imx95_xpcs_phy_sgmii_2p5g_config,
+		/* i.MX95 PMA init can reset/clobber AN/mode settings. */
+		.pma_config_before_an = true,
 	},
 	[DW_XPCS_SGMII] = {
 		.supported = xpcs_sgmii_features,
@@ -1442,6 +1444,10 @@ static const struct dw_xpcs_compat nxp_mx95_xpcs_compat[DW_XPCS_INTERFACE_MAX] =
 		.num_interfaces = ARRAY_SIZE(xpcs_sgmii_interfaces),
 		.an_mode = DW_AN_C37_SGMII,
 		.pma_config = imx95_xpcs_phy_sgmii_1g_config,
+		/* i.MX95 SGMII soft reset is controlled in PCS MMD. */
+		.soft_reset_mmd = MDIO_MMD_PCS,
+		/* i.MX95 PMA init can reset/clobber AN/mode settings. */
+		.pma_config_before_an = true,
 	},
 };
 
