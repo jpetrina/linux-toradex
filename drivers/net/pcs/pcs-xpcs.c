@@ -174,6 +174,10 @@ struct dw_xpcs_compat {
 	int num_interfaces;
 	int an_mode;
 	int (*pma_config)(struct dw_xpcs *xpcs);
+	/* Optional reset target override, 0 means "derive from an_mode". */
+	int soft_reset_mmd;
+	/* Run PMA config before AN/mode programming. */
+	bool pma_config_before_an;
 };
 
 struct dw_xpcs_desc {
@@ -284,6 +288,11 @@ static int xpcs_soft_reset(struct dw_xpcs *xpcs,
 {
 	int ret, dev;
 
+	if (compat->soft_reset_mmd) {
+		dev = compat->soft_reset_mmd;
+		goto do_reset;
+	}
+
 	switch (compat->an_mode) {
 	case DW_AN_C73:
 	case DW_10GBASER:
@@ -298,6 +307,7 @@ static int xpcs_soft_reset(struct dw_xpcs *xpcs,
 		return -EINVAL;
 	}
 
+do_reset:
 	ret = xpcs_write(xpcs, dev, MDIO_CTRL1, MDIO_CTRL1_RESET);
 	if (ret < 0)
 		return ret;
@@ -881,6 +891,12 @@ int xpcs_do_config(struct dw_xpcs *xpcs, phy_interface_t interface,
 	if (!compat)
 		return -ENODEV;
 
+	if (compat->pma_config_before_an && compat->pma_config) {
+		ret = compat->pma_config(xpcs);
+		if (ret)
+			return ret;
+	}
+
 	if (xpcs->info.pma == WX_TXGBE_XPCS_PMA_10G_ID) {
 		ret = txgbe_xpcs_switch_mode(xpcs, interface);
 		if (ret)
@@ -920,7 +936,7 @@ int xpcs_do_config(struct dw_xpcs *xpcs, phy_interface_t interface,
 		return -EINVAL;
 	}
 
-	if (compat->pma_config) {
+	if (!compat->pma_config_before_an && compat->pma_config) {
 		ret = compat->pma_config(xpcs);
 		if (ret)
 			return ret;
