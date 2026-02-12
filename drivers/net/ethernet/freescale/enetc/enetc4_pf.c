@@ -1846,8 +1846,11 @@ static int __maybe_unused enetc4_pf_resume(struct device *dev)
 			goto err_unlock_rtnl;
 	}
 
+	err = enetc_resume(si->ndev, netc_ierb_may_wakeonlan() > 0);
+	if (err)
+		goto err_unlock_rtnl;
+
 	phylink_resume(priv->phylink);
-	enetc_resume(si->ndev, netc_ierb_may_wakeonlan() > 0);
 
 	rtnl_unlock();
 
