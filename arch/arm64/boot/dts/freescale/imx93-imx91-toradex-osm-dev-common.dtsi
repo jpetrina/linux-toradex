@@ -85,8 +85,8 @@
 
 &gpio2 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_gpio_a0>, <&pinctrl_gpio_a1>, <&pinctrl_gpio_a2>,
-		    <&pinctrl_gpio_a3>, <&pinctrl_gpio_a4>, <&pinctrl_gpio_a5>;
+	pinctrl-0 = <&pinctrl_gpio_a1>, <&pinctrl_gpio_a2>, <&pinctrl_gpio_a3>,
+		    <&pinctrl_gpio_a4>, <&pinctrl_gpio_a5>;
 };
 
 &gpio4 {
