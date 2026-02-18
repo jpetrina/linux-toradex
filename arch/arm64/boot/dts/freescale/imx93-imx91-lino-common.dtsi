@@ -74,8 +74,8 @@
 		regulator-name = "LDO1-VSEL-SD (PMIC)";
 		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <3300000>;
-		states = <1800000 0x0>,
-			 <3300000 0x1>;
+		states = <1800000 0x1>,
+			 <3300000 0x0>;
 		vin-supply = <&reg_sd_3v3_1v8>;
 	};
 
