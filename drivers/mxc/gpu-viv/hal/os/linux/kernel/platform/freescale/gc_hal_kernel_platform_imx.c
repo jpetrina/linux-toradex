@@ -2074,9 +2074,6 @@ int gckPLATFORM_Init(struct platform_driver *pdrv,
 #endif
 
     *platform = &imx_platform;
-#ifdef GALCORE_BUILD_BY
-    printk("module built by %s at %s", GALCORE_BUILD_BY, GALCORE_BUILD_TM);
-#endif
     return 0;
 }
 
