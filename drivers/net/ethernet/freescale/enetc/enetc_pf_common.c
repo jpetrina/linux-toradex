@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: (GPL-2.0+ OR BSD-3-Clause)
 /* Copyright 2023 NXP */
+#include <linux/delay.h>
 #include <linux/if_vlan.h>
 #include <linux/fsl/enetc_mdio.h>
 #include <linux/of_mdio.h>
@@ -445,6 +446,7 @@ static void enetc_mdio_remove(struct enetc_pf *pf)
 
 static int enetc_imdio_create(struct enetc_pf *pf)
 {
+	struct enetc_ndev_priv *ndev_priv = netdev_priv(pf->si->ndev);
 	struct device *dev = &pf->si->pdev->dev;
 	struct enetc_mdio_priv *mdio_priv;
 	struct phylink_pcs *phylink_pcs;
@@ -514,11 +516,24 @@ static int enetc_imdio_create(struct enetc_pf *pf)
 			break;
 		default:
 			dev_err(dev, "unsupported xpcs version\n");
+			err = -EOPNOTSUPP;
 			goto unregister_mdiobus;
 		}
+
+		/* Reference clock is required to read the XPCS ID registers */
+		err = clk_prepare_enable(ndev_priv->ref_clk);
+		if (err) {
+			dev_err(dev, "failed to enable reference clock\n");
+			goto unregister_mdiobus;
+		}
+
+		usleep_range(1000, 2000);
+
 		phylink_pcs = xpcs_create_mdiodev_with_phy(bus, 0, 16, 0,
 							   xpcs_ver,
 							   pf->if_mode);
+		clk_disable_unprepare(ndev_priv->ref_clk);
+
 		if (IS_ERR(phylink_pcs)) {
 			err = PTR_ERR(phylink_pcs);
 			dev_err(dev, "cannot create xpcs mdiodev (%d)\n", err);
