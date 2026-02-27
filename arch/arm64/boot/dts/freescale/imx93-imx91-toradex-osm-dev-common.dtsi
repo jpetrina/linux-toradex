@@ -255,6 +255,11 @@
 
 };
 
+/* OSM I2S_A */
+&sai3 {
+	status = "okay";
+};
+
 /* OSM PWM_0 */
 &tpm4 {
 	status = "okay";
