@@ -191,7 +191,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_eth2_rgmii_int>;
 		interrupt-parent = <&gpio1>;
-		interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
+		interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
 		micrel,led-mode = <0>;
 	};
 };
