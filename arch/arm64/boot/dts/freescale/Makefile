@@ -923,6 +923,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-root.dtb imx95-19x19-verdin-inmate.
 dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-clover.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-dev.dtb
 
+dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-osm-dev.dtb
+
 dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-smarc-dev.dtb
 
 dtb-$(CONFIG_ARCH_MXC) += imx95-verdin-nonwifi-dahlia.dtb
