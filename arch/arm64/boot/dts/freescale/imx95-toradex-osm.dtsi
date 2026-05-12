@@ -447,7 +447,7 @@
 			   <IMX95_PAD_SD2_DATA3__USDHC2_DATA3	0x400>; /* OSM H21 */
 	};
 
-	/* OSM PMIC_SDIO_A_VSEL */
+	/* PMIC_SDIO_A_VSEL */
 	pinctrl_sdio_a_vsel: usdhc2-vselgrp {
 		fsl,pins = <IMX95_PAD_SD2_VSELECT__GPIO3_IO_BIT19	0x4>; /* PMIC_SDIO_A_VSEL */
 	};
