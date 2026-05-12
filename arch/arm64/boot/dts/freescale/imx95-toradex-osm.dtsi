@@ -346,7 +346,7 @@
 	};
 
 	pinctrl_gpio_a7: gpio1io11grp {
-		fsl,pins = <IMX95_PAD_SAI1_TXFS__AONMIX_TOP_GPIO1_IO_BIT11	0x31e>; /* GPIO_A_7 */
+		fsl,pins = <IMX95_PAD_SAI1_TXFS__AONMIX_TOP_GPIO1_IO_BIT11	0x31e>; /* OSM L17 */
 	};
 
 	pinctrl_gpio_a0: gpio5io0grp {
