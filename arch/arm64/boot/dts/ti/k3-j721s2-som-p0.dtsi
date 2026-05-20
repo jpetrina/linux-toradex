@@ -51,8 +51,8 @@
 			no-map;
 		};
 
-		lpm_memory_region: lpm-memory@ab000000 {
-			reg = <0x00 0xab000000 0x00 0x00300000>;
+		lpm_memory_region: lpm-memory@a9c00000 {
+			reg = <0x00 0xa9c00000 0x00 0x00300000>;
 			no-map;
 			bootph-all;
 		};
@@ -272,6 +272,7 @@
 				regulator-max-microvolt = <1800000>;
 				regulator-always-on;
 				regulator-boot-on;
+				bootph-pre-ram;
 			};
 
 			buckb2: buck2 {
