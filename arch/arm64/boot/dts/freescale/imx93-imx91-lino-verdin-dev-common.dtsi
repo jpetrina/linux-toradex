@@ -54,12 +54,6 @@
 	status = "okay";
 };
 
-&gpio1 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_spi2_cs0_gpio>, <&pinctrl_spi2_miso_gpio>,
-		    <&pinctrl_spi2_mosi_gpio>, <&pinctrl_spi2_clk_gpio>;
-};
-
 &gpio2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_gpio1>, <&pinctrl_gpio2>, <&pinctrl_gpio3>,
