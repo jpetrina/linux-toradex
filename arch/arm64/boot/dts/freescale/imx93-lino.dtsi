@@ -82,21 +82,6 @@
 		fsl,pins = <MX93_PAD_SAI1_TXFS__GPIO1_IO11	0x139e>; /* Lino S18 */
 	};
 
-	/* Lino SPI_2_MISO as GPIO */
-	pinctrl_spi2_miso_gpio: gpio1io12grp {
-		fsl,pins = <MX93_PAD_SAI1_TXC__GPIO1_IO12	0x139e>; /* Lino S24 */
-	};
-
-	/* Lino SPI_2_CLK as GPIO */
-	pinctrl_spi2_clk_gpio: gpio1io13grp {
-		fsl,pins = <MX93_PAD_SAI1_TXD0__GPIO1_IO13	0x139e>; /* Lino S20 */
-	};
-
-	/* Lino SPI_2_MOSI as GPIO */
-	pinctrl_spi2_mosi_gpio: gpio1io14grp {
-		fsl,pins = <MX93_PAD_SAI1_RXD0__GPIO1_IO14	0x139e>; /* Lino S22 */
-	};
-
 	/* Lino GPIO_1 */
 	pinctrl_gpio1: gpio2io0grp {
 		fsl,pins = <MX93_PAD_GPIO_IO00__GPIO2_IO00	0x139e>; /* Lino P30 */
