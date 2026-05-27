@@ -105,6 +105,11 @@
 		fsl,pins = <MX93_PAD_GPIO_IO12__GPIO2_IO12	0x139e>; /* OSM Y15 */
 	};
 
+	/* OSM PWM_0 as GPIO */
+	pinctrl_pwm0_gpio: gpio2io21grp {
+		fsl,pins = <MX93_PAD_GPIO_IO21__GPIO2_IO21	0x139e>; /* OSM E18 */
+	};
+
 	/* OSM GPIO_A_4 */
 	pinctrl_gpio_a4: gpio2io22grp {
 		fsl,pins = <MX93_PAD_GPIO_IO22__GPIO2_IO22	0x139e>; /* OSM H17 */
@@ -224,11 +229,6 @@
 	/* OSM PWM_0 */
 	pinctrl_pwm0: tpm4ch1grp {
 		fsl,pins = <MX93_PAD_GPIO_IO21__TPM4_CH1	0x139e>; /* OSM E18 */
-	};
-
-	/* OSM PWM_0 as GPIO */
-	pinctrl_pwm0_gpio: tpm4gpiogrp {
-		fsl,pins = <MX93_PAD_GPIO_IO21__GPIO2_IO21	0x139e>; /* OSM E18 */
 	};
 
 	/* OSM PWM_1 */
