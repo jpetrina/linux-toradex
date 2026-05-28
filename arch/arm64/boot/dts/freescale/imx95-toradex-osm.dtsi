@@ -633,25 +633,25 @@
 /* OSM PWM_0 */
 &tpm3 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_pwm_0>;
+	pinctrl-0 = <&pinctrl_pwm0>;
 };
 
 /* OSM PWM_1 */
 &tpm4 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_pwm_1>;
+	pinctrl-0 = <&pinctrl_pwm1>;
 };
 
 /* OSM PWM_2 */
 &tpm5 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_pwm_2>;
+	pinctrl-0 = <&pinctrl_pwm2>;
 };
 
 /* OSM PWM_3 */
 &tpm6 {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_pwm_3>;
+	pinctrl-0 = <&pinctrl_pwm3>;
 };
 
 /* OSM USB_A */
@@ -964,22 +964,22 @@
 	};
 
 	/* OSM PWM_0 */
-	pinctrl_pwm_0: tpm3ch2grp {
+	pinctrl_pwm0: tpm3ch2grp {
 		fsl,pins = <IMX95_PAD_GPIO_IO12__TPM3_CH2	0x51e>; /* OSM E18 */
 	};
 
 	/* OSM PWM_1 */
-	pinctrl_pwm_1: tpm4ch2grp {
+	pinctrl_pwm1: tpm4ch2grp {
 		fsl,pins = <IMX95_PAD_GPIO_IO13__TPM4_CH2	0x51e>; /* OSM F18 */
 	};
 
 	/* OSM PWM_2 */
-	pinctrl_pwm_2: tpm5ch2grp {
+	pinctrl_pwm2: tpm5ch2grp {
 		fsl,pins = <IMX95_PAD_GPIO_IO18__TPM5_CH2	0x51e>; /* OSM G18 */
 	};
 
 	/* OSM PWM_3 */
-	pinctrl_pwm_3: tpm6ch2grp {
+	pinctrl_pwm3: tpm6ch2grp {
 		fsl,pins = <IMX95_PAD_GPIO_IO19__TPM6_CH2	0x51e>; /* OSM H18 */
 	};
 
