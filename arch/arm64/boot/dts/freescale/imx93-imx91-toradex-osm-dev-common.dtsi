@@ -96,8 +96,6 @@
 
 /* OSM I2C_B */
 &lpi2c1 {
-	status = "okay";
-
 	i2c-mux@70 {
 		compatible = "nxp,pca9548";
 		reg = <0x70>;
