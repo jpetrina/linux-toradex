@@ -269,6 +269,12 @@
 	scl-gpios = <&gpio1 0 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
 	sda-gpios = <&gpio1 1 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
 	single-master;
+	status = "okay";
+
+	rtc_i2c: rtc@32 {
+		compatible = "epson,rx8130";
+		reg = <0x32>;
+	};
 };
 
 /* On-module I2C - PMIC_I2C */
@@ -381,13 +387,6 @@
 				regulator-min-microvolt = <1800000>;
 			};
 		};
-	};
-
-	/* TODO: fix address conflict with PMIC */
-	rtc_i2c: rtc@32 {
-		compatible = "epson,rx8130";
-		reg = <0x32>;
-		status = "disabled";
 	};
 
 	temperature-sensor@48 {
